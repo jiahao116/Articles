@@ -71,6 +71,7 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
+      overflow-x: clip;
       background-color: var(--bg);
       color: var(--body);
       font-family: 'Newsreader', Georgia, Cambria, 'Times New Roman', serif;
@@ -177,6 +178,10 @@
       padding: 3.25rem 1.35rem 4rem;
     }
 
+    article {
+      position: relative;
+    }
+
     .article-header {
       margin-bottom: 2.5rem;
       padding-bottom: 1.5rem;
@@ -279,7 +284,192 @@
     }
 
     article blockquote p:last-child {
+      margin: 0;
+    }
+
+    /* Classical monograph environments (Theorem / Observation / Remark / Proof) */
+    .math-env {
+      margin: 1.95rem 0;
+      padding: 0.2rem 0 0.2rem 1.2rem;
+      border-left: 1.5px solid color-mix(in srgb, var(--accent) 52%, var(--border));
+      background: transparent;
+      border-radius: 0;
+      color: var(--body);
+    }
+
+    .math-env.env-remark,
+    .math-env.env-note,
+    .math-env.env-example {
+      border-left-color: var(--border);
+    }
+
+    .math-env.env-proof {
+      border-left: 0;
+      padding-left: 0;
+      margin: 1.5rem 0 2rem;
+    }
+
+    .math-env p:last-child {
       margin-bottom: 0;
+    }
+
+    .math-env.env-italic {
+      font-style: italic;
+    }
+
+    .math-env.env-italic em {
+      font-style: normal;
+    }
+
+    .math-env.env-italic mjx-container,
+    .math-env.env-italic code {
+      font-style: normal;
+    }
+
+    .math-env-head {
+      font-style: normal;
+      margin-right: 0.35em;
+    }
+
+    .math-env-kind {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.075em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .math-env.env-remark .math-env-kind,
+    .math-env.env-note .math-env-kind {
+      color: var(--fg);
+    }
+
+    .math-env.env-proof .math-env-kind {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.12rem;
+      font-weight: 500;
+      font-style: italic;
+      letter-spacing: 0;
+      text-transform: none;
+      color: var(--fg);
+    }
+
+    .math-env-title {
+      font-family: 'Newsreader', Georgia, serif;
+      font-weight: 500;
+      font-style: normal;
+      color: var(--fg);
+    }
+
+    .math-qed {
+      float: right;
+      color: var(--accent);
+      font-style: normal;
+      font-size: 0.92em;
+      line-height: inherit;
+      margin-left: 0.5rem;
+      user-select: none;
+    }
+
+    /* Tufte-style margin sidenotes & mobile inline notes */
+    sup[id^="fnref:"] a.footnote,
+    .sidenote-ref {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: var(--accent);
+      text-decoration: none;
+      padding: 0 0.15em;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+
+    sup[id^="fnref:"] a.footnote:hover,
+    .sidenote-ref:hover {
+      opacity: 0.75;
+      text-decoration: none;
+    }
+
+    .sidenote-aside {
+      display: none;
+    }
+
+    .sidenote-inline {
+      display: block;
+      margin: 0.65rem 0 1.15rem;
+      padding: 0.7rem 0.95rem;
+      font-size: 0.92rem;
+      line-height: 1.6;
+      color: var(--muted);
+      background: var(--quote-bg);
+      border-left: 1.5px solid color-mix(in srgb, var(--accent) 55%, var(--border));
+      border-radius: 0 0.3rem 0.3rem 0;
+    }
+
+    .sidenote-inline[hidden] {
+      display: none;
+    }
+
+    .sidenote-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--accent);
+      margin-right: 0.38rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .footnotes {
+      margin-top: 3rem;
+      padding-top: 1.4rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.92rem;
+      line-height: 1.62;
+      color: var(--muted);
+    }
+
+    .footnotes ol {
+      padding-left: 1.25rem;
+      margin: 0;
+    }
+
+    .footnotes li {
+      margin-bottom: 0.55rem;
+    }
+
+    @media (min-width: 1180px) {
+      .sidenote-aside {
+        display: block;
+        position: absolute;
+        left: calc(100% + 2.2rem);
+        width: 205px;
+        font-size: 0.85rem;
+        line-height: 1.56;
+        color: var(--muted);
+        padding-left: 0.75rem;
+        border-left: 1px solid transparent;
+        transition: color 0.18s ease, border-color 0.18s ease;
+      }
+
+      .sidenote-aside.is-active {
+        color: var(--fg);
+        border-left-color: var(--accent);
+      }
+
+      .sidenote-inline {
+        display: none !important;
+      }
+
+      article.has-sidenotes .footnotes {
+        display: none;
+      }
+    }
+
+    @media (min-width: 1320px) {
+      .sidenote-aside {
+        left: calc(100% + 2.75rem);
+        width: 235px;
+      }
     }
 
     article ul,
@@ -495,6 +685,179 @@
     (function () {
       var yearEl = document.getElementById('year');
       if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+      /* 1. Upgrade [!THEOREM] / [!OBSERVATION] / [!REMARK] / [!PROOF] callouts */
+      var articleEl = document.querySelector('main article');
+      if (articleEl) {
+        var ENV_LABELS = {
+          theorem: 'Theorem',
+          proposition: 'Proposition',
+          lemma: 'Lemma',
+          corollary: 'Corollary',
+          conjecture: 'Conjecture',
+          definition: 'Definition',
+          observation: 'Observation',
+          remark: 'Remark',
+          example: 'Example',
+          note: 'Note',
+          proof: 'Proof'
+        };
+        var ITALIC_ENVS = { theorem: 1, proposition: 1, lemma: 1, corollary: 1, conjecture: 1 };
+        var counters = {};
+        var quotes = Array.prototype.slice.call(articleEl.querySelectorAll('blockquote'));
+
+        quotes.forEach(function (bq) {
+          var firstP = bq.querySelector('p');
+          if (!firstP) return;
+          var html = firstP.innerHTML;
+          var m = html.match(/^\s*\[!(THEOREM|PROPOSITION|LEMMA|COROLLARY|CONJECTURE|DEFINITION|OBSERVATION|REMARK|EXAMPLE|NOTE|PROOF)(\*?)\][ \t]*([^\r\n]*?)(?:<br\s*\/?>|\r?\n|$)([\s\S]*)$/i);
+          if (!m) return;
+
+          var key = m[1].toLowerCase();
+          var unnumbered = m[2] === '*' || key === 'proof';
+          var titleHtml = (m[3] || '').trim();
+          var restHtml = (m[4] || '').trim();
+
+          var numStr = '';
+          if (!unnumbered) {
+            counters[key] = (counters[key] || 0) + 1;
+            numStr = ' ' + counters[key];
+          }
+
+          var wrapper = document.createElement('div');
+          wrapper.className = 'math-env env-' + key + (ITALIC_ENVS[key] ? ' env-italic' : '');
+          while (bq.firstChild) {
+            wrapper.appendChild(bq.firstChild);
+          }
+
+          var targetP = firstP;
+          if (restHtml) {
+            firstP.innerHTML = restHtml;
+          } else {
+            var nextP = firstP.nextElementSibling;
+            if (nextP && nextP.tagName === 'P') {
+              wrapper.removeChild(firstP);
+              targetP = nextP;
+            } else {
+              firstP.innerHTML = '';
+            }
+          }
+
+          var headSpan = document.createElement('span');
+          headSpan.className = 'math-env-head';
+          var labelHtml = '<span class="math-env-kind">' + ENV_LABELS[key] + numStr + (titleHtml ? '' : '.') + '</span>';
+          if (titleHtml) {
+            labelHtml += ' <span class="math-env-title">(' + titleHtml + ').</span>';
+          }
+          headSpan.innerHTML = labelHtml + ' ';
+          targetP.insertBefore(headSpan, targetP.firstChild);
+
+          if (key === 'proof') {
+            var pList = wrapper.querySelectorAll('p');
+            var lastP = pList.length ? pList[pList.length - 1] : targetP;
+            var qed = document.createElement('span');
+            qed.className = 'math-qed';
+            qed.setAttribute('aria-label', 'Q.E.D.');
+            qed.textContent = '∎';
+            lastP.appendChild(qed);
+          }
+
+          bq.parentNode.replaceChild(wrapper, bq);
+        });
+
+        /* 2. Upgrade Kramdown footnotes to Tufte-style margin sidenotes */
+        var fnContainer = articleEl.querySelector('.footnotes');
+        var sidenotePairs = [];
+
+        if (fnContainer) {
+          var items = Array.prototype.slice.call(fnContainer.querySelectorAll('li[id^="fn:"]'));
+          items.forEach(function (li, idx) {
+            var fnId = li.id;
+            var link = articleEl.querySelector('a.footnote[href="#' + CSS.escape(fnId) + '"]');
+            if (!link) return;
+            var sup = link.closest('sup') || link;
+            var num = String(idx + 1);
+
+            var clone = li.cloneNode(true);
+            Array.prototype.slice.call(clone.querySelectorAll('a.reversefootnote')).forEach(function (rev) {
+              rev.remove();
+            });
+            var innerHtml = clone.innerHTML.trim();
+            var singleP = clone.children.length === 1 && clone.children[0].tagName === 'P';
+            if (singleP) {
+              innerHtml = clone.children[0].innerHTML.trim();
+            }
+
+            var aside = document.createElement('aside');
+            aside.className = 'sidenote-aside';
+            aside.innerHTML = '<span class="sidenote-num">' + num + '.</span>' + innerHtml;
+            articleEl.appendChild(aside);
+
+            var inlineBox = document.createElement('span');
+            inlineBox.className = 'sidenote-inline';
+            inlineBox.hidden = true;
+            inlineBox.innerHTML = '<span class="sidenote-num">' + num + '.</span>' + innerHtml;
+            var hostBlock = sup.closest('p, li, blockquote, .math-env');
+            if (hostBlock && hostBlock.parentNode) {
+              hostBlock.parentNode.insertBefore(inlineBox, hostBlock.nextSibling);
+            }
+
+            link.addEventListener('mouseenter', function () { aside.classList.add('is-active'); });
+            link.addEventListener('mouseleave', function () { aside.classList.remove('is-active'); });
+            link.addEventListener('click', function (ev) {
+              if (window.innerWidth < 1180) {
+                ev.preventDefault();
+                inlineBox.hidden = !inlineBox.hidden;
+              } else {
+                ev.preventDefault();
+                aside.classList.add('is-active');
+                setTimeout(function () { aside.classList.remove('is-active'); }, 1200);
+              }
+            });
+
+            sidenotePairs.push({ sup: sup, aside: aside });
+          });
+
+          if (sidenotePairs.length > 0) {
+            articleEl.classList.add('has-sidenotes');
+          }
+        }
+
+        function layoutSidenotes() {
+          if (!sidenotePairs.length || window.innerWidth < 1180) return;
+          var articleRect = articleEl.getBoundingClientRect();
+          var minTop = 0;
+          sidenotePairs.forEach(function (pair) {
+            var supRect = pair.sup.getBoundingClientRect();
+            var desiredTop = supRect.top - articleRect.top - 2;
+            var finalTop = Math.max(desiredTop, minTop);
+            pair.aside.style.top = Math.round(finalTop) + 'px';
+            minTop = finalTop + pair.aside.offsetHeight + 14;
+          });
+        }
+
+        if (sidenotePairs.length > 0) {
+          layoutSidenotes();
+          window.addEventListener('resize', layoutSidenotes);
+          window.addEventListener('load', layoutSidenotes);
+          if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(layoutSidenotes);
+          }
+          var checkMjx = setInterval(function () {
+            if (window.MathJax && window.MathJax.startup && window.MathJax.startup.promise) {
+              clearInterval(checkMjx);
+              window.MathJax.startup.promise.then(function () {
+                if (window.MathJax.typesetPromise) {
+                  window.MathJax.typesetPromise([articleEl]).then(layoutSidenotes);
+                } else {
+                  layoutSidenotes();
+                }
+              });
+            }
+          }, 150);
+          setTimeout(function () { clearInterval(checkMjx); }, 8000);
+        }
+      }
 
       var btn = document.getElementById('theme-toggle');
       var iconEl = document.getElementById('theme-icon');

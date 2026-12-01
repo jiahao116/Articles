@@ -1,6 +1,6 @@
 ---
 title: "Miscellanea & Notes"
-subtitle: "Some informal notes on physics and mathematics"
+subtitle: "Occasional notes on mathematics, physics, the history of science, and complexity"
 is_index: true
 ---
 
