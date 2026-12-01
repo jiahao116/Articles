@@ -66,6 +66,6 @@ As for what came later in the history of the Hodge conjecture—Grothendieck, De
 
 Finally, regarding the possibility that OpenAI may have constructed a counterexample to the Hodge conjecture, Weil’s own words may be especially appropriate:
 
-> *“La question que pose la « conjecture de Hodge » est bien naturelle… Par malheur, en dépit du mot de « conjecture », il n’y a, que je sache, pas l’ombre d’une raison d’y croire ; on rendrait service aux géomètres si l’on pouvait trancher la question au moyen d’un contre-exemple.”*
+> *“La question que pose la « conjecture de Hodge » est bien naturelle… Par malheur, en dépit du mot de « conjecture », il n’y a, que je sache, pas l’ombre d’une raison d’y croire&nbsp;; on rendrait service aux géomètres si l’on pouvait trancher la question au moyen d’un contre-exemple.”*
 >
 > *“The question posed by the ‘Hodge conjecture’ is a very natural one… Unfortunately, despite the word ‘conjecture’, as far as I know there is not the slightest reason to believe it; **one would be doing geometers a service if the question could be settled by means of a counterexample**.”*
