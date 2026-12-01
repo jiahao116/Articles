@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% if page.title %}{{ page.title }} | {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
+  <meta name="description" content="{{ page.description | default: site.description }}" />
+  <link rel="icon" href="https://jiahao116.github.io/favicon.svg" type="image/svg+xml" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet" />
+
+  <script>
+    (function () {
+      try {
+        var raw = localStorage.getItem('theme-storage');
+        var parsed = raw ? JSON.parse(raw) : null;
+        var setting = (parsed && parsed.state && parsed.state.theme) || 'system';
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var effective = setting === 'dark' ? 'dark' : (setting === 'light' ? 'light' : (prefersDark ? 'dark' : 'light'));
+        document.documentElement.classList.add(effective);
+        document.documentElement.setAttribute('data-theme', effective);
+        document.documentElement.setAttribute('data-theme-setting', setting);
+      } catch (e) {
+        document.documentElement.classList.add('light');
+        document.documentElement.setAttribute('data-theme', 'light');
+        document.documentElement.setAttribute('data-theme-setting', 'system');
+      }
+    })();
+  </script>
+
+  <style>
+    :root,
+    html.light {
+      --bg: #fcfbf8;
+      --fg: #18181b;
+      --body: #292524;
+      --muted: #78716c;
+      --subtle: #a19b91;
+      --border: #e5e0d8;
+      --accent: #9a6b28;
+      --surface-hover: rgba(24, 24, 27, 0.045);
+      --quote-bg: rgba(154, 107, 40, 0.04);
+      --code-bg: #f3f0e8;
+    }
+
+    html.dark {
+      --bg: #121316;
+      --fg: #f3f1ec;
+      --body: #d6d3cd;
+      --muted: #9c988f;
+      --subtle: #706d66;
+      --border: #26272c;
+      --accent: #dfb46b;
+      --surface-hover: rgba(255, 255, 255, 0.06);
+      --quote-bg: rgba(223, 180, 107, 0.04);
+      --code-bg: #1b1c21;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg);
+      color: var(--body);
+      font-family: 'Newsreader', Georgia, Cambria, 'Times New Roman', serif;
+      font-size: 1.15rem;
+      line-height: 1.78;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+
+    ::selection {
+      background: rgba(154, 107, 40, 0.18);
+      color: var(--fg);
+    }
+
+    html.dark ::selection {
+      background: rgba(223, 180, 107, 0.22);
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background-color: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid color-mix(in srgb, var(--border) 75%, transparent);
+    }
+
+    .topbar-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 1.35rem;
+      height: 3.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    .breadcrumbs {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.875rem;
+    }
+
+    .breadcrumbs a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .breadcrumbs a.home-link {
+      color: var(--fg);
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.08rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+    }
+
+    .breadcrumbs a:hover {
+      color: var(--accent);
+    }
+
+    .breadcrumbs .sep {
+      color: var(--subtle);
+      font-size: 0.8rem;
+      user-select: none;
+    }
+
+    .theme-btn {
+      width: 2.25rem;
+      height: 2.25rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 0.375rem;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 0;
+      transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .theme-btn:hover {
+      color: var(--fg);
+      background: var(--surface-hover);
+      border-color: var(--border);
+    }
+
+    .theme-btn svg {
+      width: 1rem;
+      height: 1rem;
+      stroke-width: 1.75;
+    }
+
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 3.25rem 1.35rem 4rem;
+    }
+
+    .article-header {
+      margin-bottom: 2.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .article-header h1,
+    article > h1:first-child {
+      margin: 0 0 0.75rem;
+      color: var(--fg);
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: clamp(1.75rem, 4vw, 2.2rem);
+      font-weight: 500;
+      line-height: 1.22;
+      letter-spacing: -0.018em;
+      text-wrap: balance;
+    }
+
+    .article-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .article-meta time {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .article-subtitle {
+      margin: 0.5rem 0 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    article p {
+      margin: 0 0 1.35rem;
+      text-wrap: pretty;
+    }
+
+    article h2 {
+      color: var(--fg);
+      font-size: 1.45rem;
+      font-weight: 500;
+      letter-spacing: -0.012em;
+      margin: 2.4rem 0 0.9rem;
+      line-height: 1.3;
+    }
+
+    article h3 {
+      color: var(--fg);
+      font-size: 1.2rem;
+      font-weight: 500;
+      margin: 1.9rem 0 0.65rem;
+      line-height: 1.35;
+    }
+
+    article a {
+      color: var(--fg);
+      text-decoration: underline;
+      text-decoration-color: var(--border);
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1px;
+      transition: color 0.15s ease, text-decoration-color 0.15s ease;
+    }
+
+    article a:hover {
+      color: var(--accent);
+      text-decoration-color: var(--accent);
+    }
+
+    article strong {
+      color: var(--fg);
+      font-weight: 600;
+    }
+
+    article hr {
+      border: 0;
+      height: 1px;
+      width: 4.5rem;
+      background-color: var(--border);
+      margin: 2.6rem auto;
+    }
+
+    article blockquote {
+      margin: 1.8rem 0;
+      padding: 0.85rem 1.25rem;
+      border-left: 2px solid var(--accent);
+      background: var(--quote-bg);
+      border-radius: 0 0.375rem 0.375rem 0;
+      color: var(--body);
+    }
+
+    article blockquote p:last-child {
+      margin-bottom: 0;
+    }
+
+    article ul,
+    article ol {
+      margin: 0 0 1.35rem;
+      padding-left: 1.4rem;
+    }
+
+    article li {
+      margin-bottom: 0.45rem;
+    }
+
+    article img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin: 2.1rem auto;
+      border-radius: 0.5rem;
+      border: 1px solid var(--border);
+    }
+
+    html.dark article img {
+      filter: brightness(0.92) contrast(1.02);
+    }
+
+    article code {
+      font-family: 'JetBrains Mono', Consolas, monospace;
+      font-size: 0.84em;
+      background: var(--code-bg);
+      padding: 0.15em 0.38em;
+      border-radius: 0.25rem;
+    }
+
+    article pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      padding: 1rem 1.15rem;
+      overflow-x: auto;
+      font-size: 0.88rem;
+      line-height: 1.6;
+      margin: 1.6rem 0;
+    }
+
+    article pre code {
+      background: none;
+      padding: 0;
+    }
+
+    /* Postscript styling */
+    .postscript {
+      margin-top: 2.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      font-size: 1.02rem;
+      color: var(--muted);
+    }
+
+    /* Index archive list */
+    .archive-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .archive-item {
+      padding: 1.35rem 0;
+      border-bottom: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+    }
+
+    .archive-item:first-child {
+      padding-top: 0.25rem;
+    }
+
+    .archive-item:last-child {
+      border-bottom: 0;
+    }
+
+    .archive-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      margin-bottom: 0.45rem;
+    }
+
+    @media (min-width: 560px) {
+      .archive-row {
+        flex-direction: row;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 1.5rem;
+      }
+    }
+
+    .archive-title {
+      font-size: 1.22rem;
+      font-weight: 500;
+      line-height: 1.35;
+      margin: 0;
+    }
+
+    .archive-date {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--subtle);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .archive-desc {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.92rem;
+      line-height: 1.68;
+      color: var(--muted);
+    }
+
+    /* MathJax display spacing */
+    mjx-container[display="true"] {
+      margin: 1.6rem 0 !important;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+
+    footer {
+      border-top: 1px solid color-mix(in srgb, var(--border) 75%, transparent);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    .footer-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 1.25rem 1.35rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.76rem;
+      color: var(--subtle);
+    }
+
+    .footer-inner a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .footer-inner a:hover {
+      color: var(--accent);
+    }
+  </style>
+
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+
+  {% include head-custom.html %}
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a class="home-link" href="https://jiahao116.github.io/">← Jiahao Cao</a>
+        {% unless page.is_index %}
+          <span class="sep">/</span>
+          <a href="{{ '/' | relative_url }}">Notes</a>
+        {% endunless %}
+      </nav>
+      <button id="theme-toggle" class="theme-btn" type="button" aria-label="Toggle theme" title="Cycle theme">
+        <span id="theme-icon" aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <article>
+      {% if page.title and (page.date_display or page.is_index or page.author_line or page.subtitle) %}
+        <header class="article-header">
+          <h1>{{ page.title }}</h1>
+          {% if page.author_line or page.date_display %}
+            <div class="article-meta">
+              {% if page.author_line %}<span>{{ page.author_line }}</span>{% endif %}
+              {% if page.author_line and page.date_display %}<span aria-hidden="true">·</span>{% endif %}
+              {% if page.date_display %}<time>{{ page.date_display }}</time>{% endif %}
+            </div>
+          {% endif %}
+          {% if page.subtitle %}
+            <p class="article-subtitle">{{ page.subtitle }}</p>
+          {% endif %}
+        </header>
+      {% endif %}
+
+      {{ content }}
+    </article>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <a href="https://jiahao116.github.io/">← Back to Jiahao Cao</a>
+      <span>© <span id="year">2026</span> Jiahao Cao</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var yearEl = document.getElementById('year');
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+      var btn = document.getElementById('theme-toggle');
+      var iconEl = document.getElementById('theme-icon');
+      if (!btn || !iconEl) return;
+
+      var icons = {
+        system: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>',
+        light: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>',
+        dark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>'
+      };
+
+      function getSetting() {
+        try {
+          var raw = localStorage.getItem('theme-storage');
+          var parsed = raw ? JSON.parse(raw) : null;
+          return (parsed && parsed.state && parsed.state.theme) || 'system';
+        } catch (e) {
+          return 'system';
+        }
+      }
+
+      function applyTheme(setting) {
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var effective = setting === 'dark' ? 'dark' : (setting === 'light' ? 'light' : (prefersDark ? 'dark' : 'light'));
+        var root = document.documentElement;
+        root.classList.remove('light', 'dark');
+        root.classList.add(effective);
+        root.setAttribute('data-theme', effective);
+        root.setAttribute('data-theme-setting', setting);
+        iconEl.innerHTML = icons[setting] || icons.system;
+        var label = setting.charAt(0).toUpperCase() + setting.slice(1);
+        btn.title = 'Current theme: ' + label + '. Click to cycle theme.';
+      }
+
+      applyTheme(getSetting());
+
+      btn.addEventListener('click', function () {
+        var order = ['system', 'light', 'dark'];
+        var current = getSetting();
+        var next = order[(order.indexOf(current) + 1) % order.length];
+        try {
+          localStorage.setItem('theme-storage', JSON.stringify({ state: { theme: next }, version: 0 }));
+        } catch (e) {}
+        applyTheme(next);
+      });
+    })();
+  </script>
+</body>
+</html>

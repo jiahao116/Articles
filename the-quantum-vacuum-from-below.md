@@ -1,10 +1,8 @@
 ---
-title: The Quantum Vacuum from Below
+title: "The Quantum Vacuum from Below"
+author_line: "Jiahao Cao"
+date_display: "2026.10.16"
 ---
-
-# The Quantum Vacuum from Below
-
-2026.10.16
 
 With little else on my plate lately, I finally read Volovik's *The Universe in a Helium Droplet*, a book I had been meaning to read for a long time, and jotted down some reading notes here. I have not read much recent research literature in condensed matter theory; I picked up this book right after taking a course in many body theory, and since it was written in 2002 before the wave of topological insulators, please feel free to point out any outdated or mistaken views. Superfluid helium is the subject of this book: a system with known atomic composition and interactions, yet rich in low energy quasiparticles and collective excitations. Through it, Volovik examines in detail how particles, effective fields, and symmetries emerge at low energy scales, and conversely tries to understand and search for the quantum vacuum of our universe.
 
@@ -18,7 +16,7 @@ In $^3\mathrm{He}$-A, this distinction gets interesting. Its Cooper pairs have a
 
 But can these Fermi points be eliminated by small perturbations? Consider a sphere in momentum space enclosing a Fermi point: the expansion coefficients form a pseudospin vector. As the momentum sweeps across the enclosing sphere, the direction of this vector sweeps across another sphere, forming a hedgehog texture radiating outward in all directions. The number of times this map wraps around the pseudospin sphere is an integer—the topological charge carried by the Fermi point—which continuous deformations cannot arbitrarily change. A small perturbation can shift the Fermi point, but cannot directly erase it; as long as the energy gap remains open on the enclosing sphere, the total topological charge inside the sphere will not change.
 
-![Schematic from an article](https://picx.zhimg.com/80/v2-9dfcd0f1d69e04da5d811419d5094bb0_720w.webp?source=d16d100b)
+![Schematic of hedgehog pseudospin texture around a Fermi point](./assets/fermi-point-hedgehog.webp)
 
 Superfluid pairing in $^3\mathrm{He}$ is a spin-triplet state, so quasiparticles have two spin branches. Comparing $^3\mathrm{He}$-A with another p-wave pairing state, the planar state, one finds that the two can have identical quasiparticle spectra. In $^3\mathrm{He}$-A, the topological charges of the two branches at the same point have the same sign and add up; in the planar state, the directions of orbital angular momentum of the two branches are opposite to each other, so their topological charges cancel each other out. Thus, two states that look equally gapless can have completely different topological stability: for a Fermi point with nonzero net topological charge in $^3\mathrm{He}$-A to disappear, it must meet a Fermi point carrying the opposite topological charge and annihilate with it. It is the global momentum space topology that protects the existence of Weyl particles.
 
@@ -60,17 +58,10 @@ Of course, the cosmological constant of the real Universe, while tiny, is not st
 
 In short, Volovik hopes to turn these calculable, falsifiable microscopic mechanisms emerging from liquid helium into a criterion for examining the physical vacuum. (This is not some claim that the Universe is literally a droplet of liquid helium; Volovik explicitly demonstrates in the book why the derivation fails.) As for what kind of deeper underlying organization is truly capable of supporting the effective reality we inhabit, that is an ultimate question.
 
-PS: 1. Gemini is good. Although relying on it to write is unreliable and I ended up typing almost every word myself, it is genuinely fast at locating things in the book.
+---
+
+**Postscript**
+
+1. Gemini is good. Although relying on it to write is unreliable and I ended up typing almost every word myself, it is genuinely fast at locating things in the book.
 2. When I have time, I will write about string net condensation in the latter part of Xiaogang Wen's book.
 3. I cannot shake the feeling that finishing this post will get me labeled a crank. For the record, I stayed completely faithful to the original book and included almost no personal ideas of my own (lol).
-
-<script>
-window.MathJax = {
-  tex: {
-    inlineMath: [['$', '$'], ['\\(', '\\)']],
-    displayMath: [['$$', '$$'], ['\\[', '\\]']],
-    processEscapes: true
-  }
-};
-</script>
-<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>

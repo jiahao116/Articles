@@ -1,0 +1,12 @@
+title: Jiahao Cao
+description: Notes on physics and mathematics
+markdown: kramdown
+kramdown:
+  input: GFM
+  math_engine: mathjax
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: "default"
