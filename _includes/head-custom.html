@@ -1,0 +1,77 @@
+<script>
+(function () {
+  var OWNER_KEY = 'site_owner_mode';
+  var LEGACY_KEY = 'cf_analytics_ignore';
+  var META_URL = 'https://edge.jiahao116.workers.dev/v1/meta';
+  var CF_TOKEN = '{"token":"c4b4aca69faa427193bbd33b0ee38c18"}';
+
+  function run() {
+    try {
+      var h = window.location.hostname;
+      if (h === 'localhost' || h === '127.0.0.1' || h === '[::1]' || /\.local$/.test(h)) {
+        return;
+      }
+
+      var params = new URLSearchParams(window.location.search);
+      var toggle = params.get('analytics') || params.get('owner');
+      if (toggle === 'off' || toggle === 'ignore' || toggle === '1') {
+        localStorage.setItem(OWNER_KEY, '1');
+        localStorage.setItem(LEGACY_KEY, '1');
+        params.delete('analytics');
+        params.delete('owner');
+        var q1 = params.toString();
+        window.history.replaceState(null, '', window.location.pathname + (q1 ? '?' + q1 : '') + window.location.hash);
+        return;
+      }
+      if (toggle === 'on' || toggle === '0') {
+        localStorage.removeItem(OWNER_KEY);
+        localStorage.removeItem(LEGACY_KEY);
+        params.delete('analytics');
+        params.delete('owner');
+        var q2 = params.toString();
+        window.history.replaceState(null, '', window.location.pathname + (q2 ? '?' + q2 : '') + window.location.hash);
+      }
+
+      if (localStorage.getItem(OWNER_KEY) === '1' || localStorage.getItem(LEGACY_KEY) === '1') {
+        return;
+      }
+    } catch (e) {
+      // Storage unavailable: proceed anonymously
+    }
+
+    try {
+      var z = '';
+      try { z = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+      var s = window.screen ? (window.screen.width + 'x' + window.screen.height) : '';
+      fetch(META_URL, {
+        method: 'POST',
+        mode: 'cors',
+        keepalive: true,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          p: window.location.pathname || '/Articles/',
+          t: document.title || '',
+          r: document.referrer || '',
+          l: navigator.language || '',
+          z: z,
+          s: s
+        })
+      }).catch(function () {});
+    } catch (e) {}
+
+    try {
+      var cf = document.createElement('script');
+      cf.type = 'module';
+      cf.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+      cf.setAttribute('data-cf-beacon', CF_TOKEN);
+      document.body.appendChild(cf);
+    } catch (e) {}
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', run, { once: true });
+  } else {
+    run();
+  }
+})();
+</script>
