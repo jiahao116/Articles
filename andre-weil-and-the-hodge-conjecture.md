@@ -30,7 +30,7 @@ What happened next is known from a letter Tate wrote to Serre.
 
 In 1965, Tate told Weil about this counterexample. Weil quickly realized that this example was essentially only a special case of a $4$-dimensional family of examples.
 
-He then considered a class of special abelian varieties with an additional imaginary quadratic field symmetry. This symmetry divides the complex directions evenly into two groups. Taking the product of these directions over the imaginary quadratic field gives a two-dimensional rational cohomology subspace. The fact that the two groups have equal size ensures that this space is of $(n,n)$-type, and therefore it is a two-dimensional Hodge class space: what later became known as the Weil classes.
+He then considered abelian varieties of dimension $2n$ admitting multiplication by an imaginary quadratic field $K$—now known as abelian varieties of Weil type—such that the $K$-action splits the holomorphic tangent space into two conjugate eigenspaces of equal dimension $n$. Taking the top $K$-linear exterior power of the first rational cohomology yields a two-dimensional subspace of middle rational cohomology. Equal eigenspace dimensions ensure that this subspace is purely of Hodge type $(n,n)$, giving a two-dimensional space of Hodge classes: what later became known as the Weil classes.
 
 These Weil classes arise automatically from symmetry and linear-algebraic structure, without any need to know in advance of a corresponding algebraic subvariety. Weil therefore began to doubt the conjecture: if these classes can be generated automatically in this way by symmetry, why must they necessarily correspond to genuine algebraic cycles? If even one Weil class could be shown not to correspond to any algebraic cycle, the Hodge conjecture would be disproved. In this way, a counterexample to one possible proof strategy was generalized by Weil into a possible counterexample to the conjecture itself.
 
@@ -40,7 +40,7 @@ Weil therefore said to Tate:
 
 Weil then began trying to construct a counterexample. Of course, his efforts did not succeed; otherwise the conjecture would not later have become one of the Millennium Prize Problems.
 
-This was much like Weil’s work on the Mordell/Riemann conjectures, and even on the Fermat and Langlands conjectures. Faced with these great conjectures, he could either make an initial breakthrough that no one had achieved for a century, or immediately recognize the importance of a conjecture, or of a particular route toward its solution, for the future development of mathematics, and thereby help direct the course of the subject as a whole. Although in the end he was usually not the final solver of these problems, Weil may be precisely the kind of mathematician most needed in the AI era.
+This was much like Weil’s work on the Mordell conjecture and the Riemann hypothesis (for curves over finite fields), and even on Fermat’s Last Theorem and the Langlands program. Faced with these great conjectures, he could either make an initial breakthrough that no one had achieved for a century, or immediately recognize the importance of a conjecture, or of a particular route toward its solution, for the future development of mathematics, and thereby help direct the course of the subject as a whole. Although in the end he was usually not the final solver of these problems, Weil may be precisely the kind of mathematician most needed in the AI era.
 
 ---
 
