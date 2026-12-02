@@ -528,6 +528,110 @@
       color: var(--muted);
     }
 
+    /* Editorial end-of-essay appreciation colophon */
+    .article-colophon {
+      margin-top: 3.2rem;
+      padding-top: 1.75rem;
+      border-top: 1px solid color-mix(in srgb, var(--border) 68%, transparent);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .appreciate-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.48rem;
+      height: 2.25rem;
+      padding: 0 1.05rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 0.96rem;
+      letter-spacing: 0.005em;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .appreciate-btn:hover {
+      color: var(--fg);
+      border-color: color-mix(in srgb, var(--accent) 42%, var(--border));
+      background: var(--surface-hover);
+    }
+
+    .appreciate-btn:active {
+      transform: scale(0.97);
+    }
+
+    .appreciate-btn svg {
+      width: 0.96rem;
+      height: 0.96rem;
+      stroke: currentColor;
+      stroke-width: 1.65;
+      fill: transparent;
+      transition: fill 0.22s ease, stroke 0.22s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .appreciate-btn.is-liked {
+      color: var(--accent);
+      border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+      background: var(--quote-bg);
+    }
+
+    .appreciate-btn.is-liked svg {
+      fill: currentColor;
+    }
+
+    .appreciate-btn.just-clicked svg {
+      animation: appreciateHeartPop 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .appreciate-btn.just-clicked::after {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: 999px;
+      border: 1px solid var(--accent);
+      pointer-events: none;
+      animation: appreciateHalo 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes appreciateHeartPop {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.28); }
+      72% { transform: scale(0.93); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes appreciateHalo {
+      0% { opacity: 0.5; transform: scale(0.98); }
+      100% { opacity: 0; transform: scale(1.16); }
+    }
+
+    .appreciate-note {
+      margin: 0;
+      min-height: 1.35rem;
+      font-family: 'Newsreader', Georgia, serif;
+      font-style: italic;
+      font-size: 0.9rem;
+      color: var(--muted);
+      opacity: 0;
+      transform: translateY(-2px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      pointer-events: none;
+    }
+
+    .appreciate-note.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
     /* Index archive list */
     .archive-list {
       list-style: none;
@@ -671,6 +775,18 @@
       {% endif %}
 
       {{ content }}
+
+      {% unless page.is_index %}
+        <div class="article-colophon">
+          <button id="appreciate-btn" class="appreciate-btn" type="button" aria-pressed="false">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+            </svg>
+            <span id="appreciate-label">Like this note</span>
+          </button>
+          <p id="appreciate-note" class="appreciate-note" aria-live="polite">Thank you for reading.</p>
+        </div>
+      {% endunless %}
     </article>
   </main>
 
@@ -685,6 +801,62 @@
     (function () {
       var yearEl = document.getElementById('year');
       if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+      /* 0. End-of-essay appreciation button */
+      var likeBtn = document.getElementById('appreciate-btn');
+      var likeLabel = document.getElementById('appreciate-label');
+      var likeNote = document.getElementById('appreciate-note');
+      if (likeBtn && likeLabel) {
+        var pageKey = 'note_liked:' + (window.location.pathname || '/Articles/');
+        var liked = false;
+        try {
+          liked = localStorage.getItem(pageKey) === '1';
+        } catch (e) {}
+
+        function syncLikeUi(isLiked, animate) {
+          likeBtn.classList.toggle('is-liked', isLiked);
+          likeBtn.setAttribute('aria-pressed', isLiked ? 'true' : 'false');
+          likeLabel.textContent = isLiked ? 'Liked' : 'Like this note';
+          if (likeNote) {
+            likeNote.classList.toggle('is-visible', isLiked);
+          }
+          if (animate) {
+            likeBtn.classList.remove('just-clicked');
+            void likeBtn.offsetWidth;
+            likeBtn.classList.add('just-clicked');
+          }
+        }
+
+        syncLikeUi(liked, false);
+
+        likeBtn.addEventListener('click', function () {
+          liked = !liked;
+          try {
+            if (liked) localStorage.setItem(pageKey, '1');
+            else localStorage.removeItem(pageKey);
+          } catch (e) {}
+          syncLikeUi(liked, liked);
+
+          try {
+            var h = window.location.hostname;
+            var isLocal = h === 'localhost' || h === '127.0.0.1' || h === '[::1]' || /\.local$/.test(h);
+            var isOwner = localStorage.getItem('site_owner_mode') === '1' || localStorage.getItem('cf_analytics_ignore') === '1';
+            if (!isLocal && !isOwner) {
+              fetch('https://edge.jiahao116.workers.dev/v1/note', {
+                method: 'POST',
+                mode: 'cors',
+                keepalive: true,
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  p: window.location.pathname || '/Articles/',
+                  t: document.title || '',
+                  a: liked ? 'add' : 'remove'
+                })
+              }).catch(function () {});
+            }
+          } catch (e) {}
+        });
+      }
 
       /* 1. Upgrade [!THEOREM] / [!OBSERVATION] / [!REMARK] / [!PROOF] callouts */
       var articleEl = document.querySelector('main article');
