@@ -528,7 +528,7 @@
       color: var(--muted);
     }
 
-    /* Editorial end-of-essay appreciation colophon */
+    /* Editorial end-of-essay appreciation & comment colophon */
     .article-colophon {
       margin-top: 3.2rem;
       padding-top: 1.75rem;
@@ -539,7 +539,16 @@
       gap: 0.55rem;
     }
 
-    .appreciate-btn {
+    .colophon-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+    }
+
+    .appreciate-btn,
+    .comment-toggle-btn {
       position: relative;
       display: inline-flex;
       align-items: center;
@@ -559,26 +568,30 @@
       transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
     }
 
-    .appreciate-btn:hover {
+    .appreciate-btn:hover,
+    .comment-toggle-btn:hover {
       color: var(--fg);
       border-color: color-mix(in srgb, var(--accent) 42%, var(--border));
       background: var(--surface-hover);
     }
 
-    .appreciate-btn:active {
+    .appreciate-btn:active,
+    .comment-toggle-btn:active {
       transform: scale(0.97);
     }
 
-    .appreciate-btn svg {
-      width: 0.96rem;
-      height: 0.96rem;
+    .appreciate-btn svg,
+    .comment-toggle-btn svg {
+      width: 0.94rem;
+      height: 0.94rem;
       stroke: currentColor;
       stroke-width: 1.65;
       fill: transparent;
       transition: fill 0.22s ease, stroke 0.22s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .appreciate-btn.is-liked {
+    .appreciate-btn.is-liked,
+    .comment-toggle-btn.is-open {
       color: var(--accent);
       border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
       background: var(--quote-bg);
@@ -616,7 +629,7 @@
 
     .appreciate-note {
       margin: 0;
-      min-height: 1.35rem;
+      min-height: 1.25rem;
       font-family: 'Newsreader', Georgia, serif;
       font-style: italic;
       font-size: 0.9rem;
@@ -630,6 +643,300 @@
     .appreciate-note.is-visible {
       opacity: 1;
       transform: translateY(0);
+    }
+
+    /* Editorial Discussion & Composer */
+    .discussion-wrap {
+      margin-top: 1.5rem;
+    }
+
+    .composer-card {
+      margin: 0.5rem 0 2.2rem;
+      padding: 1.15rem 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      background: color-mix(in srgb, var(--quote-bg) 45%, transparent);
+    }
+
+    .composer-card[hidden] {
+      display: none;
+    }
+
+    .reply-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: 'Inter', -apple-system, sans-serif;
+      font-size: 0.78rem;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.55rem;
+      border-bottom: 1px solid color-mix(in srgb, var(--border) 75%, transparent);
+    }
+
+    .reply-banner[hidden] {
+      display: none;
+    }
+
+    .reply-cancel {
+      background: none;
+      border: 0;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.76rem;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .reply-cancel:hover {
+      color: var(--fg);
+    }
+
+    .composer-row {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    @media (max-width: 560px) {
+      .composer-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .composer-input,
+    .composer-textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 0.375rem;
+      background: var(--bg);
+      color: var(--fg);
+      padding: 0.55rem 0.75rem;
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 0.98rem;
+      line-height: 1.55;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .composer-input::placeholder,
+    .composer-textarea::placeholder {
+      color: var(--subtle);
+      font-family: 'Inter', -apple-system, sans-serif;
+      font-size: 0.82rem;
+    }
+
+    .composer-input:focus,
+    .composer-textarea:focus {
+      border-color: color-mix(in srgb, var(--accent) 65%, var(--border));
+    }
+
+    .composer-textarea {
+      min-height: 5.5rem;
+      resize: vertical;
+    }
+
+    .composer-preview {
+      min-height: 5.5rem;
+      padding: 0.65rem 0.8rem;
+      border: 1px dashed var(--border);
+      border-radius: 0.375rem;
+      background: var(--bg);
+      font-size: 1rem;
+      line-height: 1.68;
+    }
+
+    .composer-preview[hidden] {
+      display: none;
+    }
+
+    .composer-preview p {
+      margin: 0 0 0.75rem;
+    }
+
+    .composer-preview p:last-child {
+      margin-bottom: 0;
+    }
+
+    .composer-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      margin-top: 0.7rem;
+      font-family: 'Inter', -apple-system, sans-serif;
+      font-size: 0.76rem;
+      color: var(--subtle);
+    }
+
+    .composer-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 0.32rem;
+      padding: 0.32rem 0.68rem;
+      font-family: 'Inter', -apple-system, sans-serif;
+      font-size: 0.76rem;
+      color: var(--muted);
+      cursor: pointer;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .tab-btn:hover,
+    .tab-btn.is-active {
+      color: var(--fg);
+      border-color: var(--accent);
+    }
+
+    .submit-cmt-btn {
+      background: var(--fg);
+      color: var(--bg);
+      border: 1px solid var(--fg);
+      border-radius: 0.35rem;
+      padding: 0.36rem 0.9rem;
+      font-family: 'Inter', -apple-system, sans-serif;
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+
+    .submit-cmt-btn:hover {
+      opacity: 0.86;
+    }
+
+    .submit-cmt-btn:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+
+    .hp-trap {
+      position: absolute;
+      left: -9999px;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .discussion-list-section[hidden] {
+      display: none;
+    }
+
+    .discussion-heading {
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+      margin: 0 0 1.1rem;
+      padding-bottom: 0.55rem;
+      border-bottom: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: var(--fg);
+    }
+
+    .discussion-count {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      color: var(--subtle);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cmt-item {
+      padding: 0.95rem 0;
+      border-bottom: 1px solid color-mix(in srgb, var(--border) 55%, transparent);
+    }
+
+    .cmt-item:last-child {
+      border-bottom: 0;
+    }
+
+    .cmt-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.38rem;
+    }
+
+    .cmt-author {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--fg);
+    }
+
+    .cmt-author-badge {
+      display: inline-block;
+      margin-left: 0.4rem;
+      font-family: 'Inter', -apple-system, sans-serif;
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--accent);
+      vertical-align: middle;
+    }
+
+    .cmt-right {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.65rem;
+    }
+
+    .cmt-date {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--subtle);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cmt-reply-link {
+      background: none;
+      border: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, sans-serif;
+      font-size: 0.74rem;
+      color: var(--muted);
+      cursor: pointer;
+      transition: color 0.15s ease;
+    }
+
+    .cmt-reply-link:hover {
+      color: var(--accent);
+    }
+
+    .cmt-body {
+      font-size: 1.03rem;
+      line-height: 1.7;
+      color: var(--body);
+    }
+
+    .cmt-body p {
+      margin: 0 0 0.65rem;
+    }
+
+    .cmt-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .cmt-replies {
+      margin-top: 0.65rem;
+      padding-left: 1.05rem;
+      border-left: 1.5px solid var(--border);
+    }
+
+    .cmt-replies .cmt-item {
+      padding: 0.65rem 0;
     }
 
     /* Index archive list */
@@ -778,14 +1085,53 @@
 
       {% unless page.is_index %}
         <div class="article-colophon">
-          <button id="appreciate-btn" class="appreciate-btn" type="button" aria-pressed="false">
-            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
-            </svg>
-            <span id="appreciate-label">Like this note</span>
-          </button>
+          <div class="colophon-actions">
+            <button id="appreciate-btn" class="appreciate-btn" type="button" aria-pressed="false">
+              <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+              </svg>
+              <span id="appreciate-label">Like this note</span>
+            </button>
+            <button id="comment-toggle-btn" class="comment-toggle-btn" type="button" aria-expanded="false">
+              <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+              </svg>
+              <span id="comment-toggle-label">Leave a comment</span>
+            </button>
+          </div>
           <p id="appreciate-note" class="appreciate-note" aria-live="polite">Thank you for reading.</p>
         </div>
+
+        <section class="discussion-wrap" aria-label="Discussion">
+          <form id="composer-form" class="composer-card" hidden>
+            <div id="reply-banner" class="reply-banner" hidden>
+              <span id="reply-target-text"></span>
+              <button id="reply-cancel-btn" class="reply-cancel" type="button">Cancel reply ×</button>
+            </div>
+            <div class="composer-row">
+              <input id="cmt-name" class="composer-input" type="text" maxlength="60" placeholder="Name *" required />
+              <input id="cmt-email" class="composer-input" type="email" maxlength="120" placeholder="Email (optional, visible only to author)" />
+            </div>
+            <input id="cmt-hp" class="hp-trap" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <textarea id="cmt-content" class="composer-textarea" maxlength="3000" placeholder="Write a comment or note… (LaTeX math $...$ and $$...$$ supported)" required></textarea>
+            <div id="cmt-preview" class="composer-preview" hidden></div>
+            <div class="composer-foot">
+              <span id="cmt-status">Supports LaTeX ($...$) · No login required</span>
+              <div class="composer-actions">
+                <button id="cmt-preview-btn" class="tab-btn" type="button">Preview</button>
+                <button id="cmt-submit-btn" class="submit-cmt-btn" type="submit">Post comment</button>
+              </div>
+            </div>
+          </form>
+
+          <div id="discussion-list-section" class="discussion-list-section" hidden>
+            <h2 class="discussion-heading">
+              <span>Discussion</span>
+              <span id="discussion-count" class="discussion-count"></span>
+            </h2>
+            <div id="discussion-list"></div>
+          </div>
+        </section>
       {% endunless %}
     </article>
   </main>
@@ -799,10 +1145,44 @@
 
   <script>
     (function () {
+      var pageOpenedAt = Date.now();
       var yearEl = document.getElementById('year');
       if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
-      /* 0. End-of-essay appreciation button */
+      function escHtml(s) {
+        return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+      }
+
+      /* Safe comment formatter: preserves $...$ & $$...$$ math untouched for MathJax */
+      function formatCommentHtml(raw) {
+        var text = String(raw || '').replace(/\r\n/g, '\n').trim();
+        if (!text) return '';
+        var blocks = text.split(/\n{2,}/);
+        return blocks.map(function (block) {
+          var parts = block.split(/(\$\$[\s\S]+?\$\$|\$[^\n$]+?\$)/g);
+          var rendered = parts.map(function (part) {
+            if ((part.slice(0, 2) === '$$' && part.slice(-2) === '$$') || (part.charAt(0) === '$' && part.slice(-1) === '$' && part.length > 1)) {
+              return escHtml(part);
+            }
+            return escHtml(part)
+              .replace(/`([^`\n]+)`/g, '<code>$1</code>')
+              .replace(/\*\*([^\n*]+)\*\*/g, '<strong>$1</strong>')
+              .replace(/\n/g, '<br />');
+          }).join('');
+          return '<p>' + rendered + '</p>';
+        }).join('');
+      }
+
+      function typesetNode(el) {
+        if (!el) return;
+        if (window.MathJax && window.MathJax.typesetPromise) {
+          window.MathJax.typesetPromise([el]).catch(function () {});
+        }
+      }
+
+      /* 0a. End-of-essay appreciation button */
       var likeBtn = document.getElementById('appreciate-btn');
       var likeLabel = document.getElementById('appreciate-label');
       var likeNote = document.getElementById('appreciate-note');
@@ -856,6 +1236,236 @@
             }
           } catch (e) {}
         });
+      }
+
+      /* 0b. Editorial comments & LaTeX preview */
+      var cmtToggleBtn = document.getElementById('comment-toggle-btn');
+      var cmtForm = document.getElementById('composer-form');
+      var cmtName = document.getElementById('cmt-name');
+      var cmtEmail = document.getElementById('cmt-email');
+      var cmtHp = document.getElementById('cmt-hp');
+      var cmtContent = document.getElementById('cmt-content');
+      var cmtPreview = document.getElementById('cmt-preview');
+      var cmtPreviewBtn = document.getElementById('cmt-preview-btn');
+      var cmtSubmitBtn = document.getElementById('cmt-submit-btn');
+      var cmtStatus = document.getElementById('cmt-status');
+      var replyBanner = document.getElementById('reply-banner');
+      var replyTargetText = document.getElementById('reply-target-text');
+      var replyCancelBtn = document.getElementById('reply-cancel-btn');
+      var listSection = document.getElementById('discussion-list-section');
+      var listEl = document.getElementById('discussion-list');
+      var countEl = document.getElementById('discussion-count');
+
+      if (cmtToggleBtn && cmtForm && listEl) {
+        var currentPath = window.location.pathname || '/Articles/';
+        var commentsData = [];
+        var replyToId = null;
+        var previewMode = false;
+
+        try {
+          var savedName = localStorage.getItem('cmt_saved_name');
+          if (savedName && cmtName) cmtName.value = savedName;
+        } catch (e) {}
+
+        function fmtCmtDate(iso) {
+          if (!iso) return '';
+          var d = new Date(iso);
+          if (isNaN(d.getTime())) return '';
+          var y = d.getFullYear();
+          var m = String(d.getMonth() + 1).padStart(2, '0');
+          var day = String(d.getDate()).padStart(2, '0');
+          return y + '.' + m + '.' + day;
+        }
+
+        function openComposer(parentId, parentAuthor) {
+          cmtForm.hidden = false;
+          cmtToggleBtn.classList.add('is-open');
+          cmtToggleBtn.setAttribute('aria-expanded', 'true');
+          if (parentId) {
+            replyToId = parentId;
+            replyTargetText.textContent = 'Replying to ' + parentAuthor;
+            replyBanner.hidden = false;
+          } else {
+            replyToId = null;
+            replyBanner.hidden = true;
+          }
+          cmtContent.focus();
+        }
+
+        cmtToggleBtn.addEventListener('click', function () {
+          var willOpen = cmtForm.hidden;
+          cmtForm.hidden = !willOpen;
+          cmtToggleBtn.classList.toggle('is-open', willOpen);
+          cmtToggleBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+          if (willOpen) cmtContent.focus();
+        });
+
+        replyCancelBtn.addEventListener('click', function () {
+          replyToId = null;
+          replyBanner.hidden = true;
+        });
+
+        cmtPreviewBtn.addEventListener('click', function () {
+          previewMode = !previewMode;
+          cmtPreviewBtn.classList.toggle('is-active', previewMode);
+          cmtPreviewBtn.textContent = previewMode ? 'Edit' : 'Preview';
+          if (previewMode) {
+            var html = formatCommentHtml(cmtContent.value);
+            cmtPreview.innerHTML = html || '<p style="color:var(--subtle);font-style:italic;">Nothing to preview yet.</p>';
+            cmtContent.style.display = 'none';
+            cmtPreview.hidden = false;
+            typesetNode(cmtPreview);
+          } else {
+            cmtPreview.hidden = true;
+            cmtContent.style.display = '';
+            cmtContent.focus();
+          }
+        });
+
+        function renderCommentNode(c, childrenMap, allowReply) {
+          var kids = childrenMap[c.id] || [];
+          var repliesHtml = '';
+          if (kids.length) {
+            repliesHtml = '<div class="cmt-replies">' + kids.map(function (k) {
+              return renderCommentNode(k, childrenMap, false);
+            }).join('') + '</div>';
+          }
+          return '<div class="cmt-item" data-cmt-id="' + Number(c.id) + '">' +
+            '<div class="cmt-meta">' +
+              '<span><span class="cmt-author">' + escHtml(c.author_name) + '</span>' +
+                (c.is_owner ? '<span class="cmt-author-badge">Author</span>' : '') +
+              '</span>' +
+              '<span class="cmt-right">' +
+                '<time class="cmt-date">' + escHtml(fmtCmtDate(c.created_at)) + '</time>' +
+                (allowReply ? '<button class="cmt-reply-link" type="button" data-reply-id="' + Number(c.id) + '" data-reply-name="' + escHtml(c.author_name) + '">Reply</button>' : '') +
+              '</span>' +
+            '</div>' +
+            '<div class="cmt-body">' + formatCommentHtml(c.content) + '</div>' +
+            repliesHtml +
+          '</div>';
+        }
+
+        function renderComments() {
+          if (!commentsData.length) {
+            listSection.hidden = true;
+            listEl.innerHTML = '';
+            return;
+          }
+          listSection.hidden = false;
+          countEl.textContent = '· ' + commentsData.length;
+          var roots = [];
+          var childrenMap = {};
+          var byId = {};
+          commentsData.forEach(function (c) { byId[c.id] = c; });
+          commentsData.forEach(function (c) {
+            if (c.parent_id && byId[c.parent_id]) {
+              if (!childrenMap[c.parent_id]) childrenMap[c.parent_id] = [];
+              childrenMap[c.parent_id].push(c);
+            } else {
+              roots.push(c);
+            }
+          });
+          listEl.innerHTML = roots.map(function (r) {
+            return renderCommentNode(r, childrenMap, true);
+          }).join('');
+          typesetNode(listEl);
+        }
+
+        listEl.addEventListener('click', function (ev) {
+          var btn = ev.target.closest('.cmt-reply-link');
+          if (!btn) return;
+          openComposer(Number(btn.getAttribute('data-reply-id')), btn.getAttribute('data-reply-name') || '');
+        });
+
+        function fetchComments() {
+          fetch('https://edge.jiahao116.workers.dev/v1/discussion?p=' + encodeURIComponent(currentPath), {
+            method: 'GET',
+            mode: 'cors',
+            cache: 'no-store'
+          })
+            .then(function (r) { return r.ok ? r.json() : { comments: [] }; })
+            .then(function (data) {
+              commentsData = Array.isArray(data.comments) ? data.comments : [];
+              renderComments();
+            })
+            .catch(function () {});
+        }
+
+        cmtForm.addEventListener('submit', function (ev) {
+          ev.preventDefault();
+          var nameVal = cmtName.value.trim();
+          var contentVal = cmtContent.value.trim();
+          if (!nameVal || !contentVal) return;
+
+          cmtSubmitBtn.disabled = true;
+          cmtStatus.textContent = 'Posting…';
+
+          var isOwnerBrowser = false;
+          try {
+            isOwnerBrowser = (localStorage.getItem('site_owner_mode') === '1' || localStorage.getItem('cf_analytics_ignore') === '1') && /^jiahao(\s+cao)?$/i.test(nameVal);
+            localStorage.setItem('cmt_saved_name', nameVal);
+          } catch (e) {}
+
+          fetch('https://edge.jiahao116.workers.dev/v1/discussion', {
+            method: 'POST',
+            mode: 'cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              p: currentPath,
+              t: document.title || '',
+              name: nameVal,
+              email: cmtEmail.value.trim(),
+              content: contentVal,
+              parent_id: replyToId,
+              hp: cmtHp ? cmtHp.value : '',
+              elapsed: Date.now() - pageOpenedAt,
+              is_owner: isOwnerBrowser ? 1 : 0
+            })
+          })
+            .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, body: j }; }); })
+            .then(function (res) {
+              if (!res.ok) {
+                throw new Error((res.body && res.body.error) || 'Failed to post comment.');
+              }
+              if (res.body && res.body.comment) {
+                commentsData.push(res.body.comment);
+                renderComments();
+              } else {
+                fetchComments();
+              }
+              cmtContent.value = '';
+              if (previewMode) {
+                previewMode = false;
+                cmtPreviewBtn.classList.remove('is-active');
+                cmtPreviewBtn.textContent = 'Preview';
+                cmtPreview.hidden = true;
+                cmtContent.style.display = '';
+              }
+              replyToId = null;
+              replyBanner.hidden = true;
+              cmtForm.hidden = true;
+              cmtToggleBtn.classList.remove('is-open');
+              cmtToggleBtn.setAttribute('aria-expanded', 'false');
+              cmtStatus.textContent = 'Supports LaTeX ($...$) · No login required';
+            })
+            .catch(function (err) {
+              cmtStatus.textContent = err.message || 'Could not post comment.';
+            })
+            .finally(function () {
+              cmtSubmitBtn.disabled = false;
+            });
+        });
+
+        fetchComments();
+        var waitMjxForCmt = setInterval(function () {
+          if (window.MathJax && window.MathJax.startup && window.MathJax.startup.promise) {
+            clearInterval(waitMjxForCmt);
+            window.MathJax.startup.promise.then(function () {
+              if (commentsData.length) typesetNode(listEl);
+            });
+          }
+        }, 200);
+        setTimeout(function () { clearInterval(waitMjxForCmt); }, 8000);
       }
 
       /* 1. Upgrade [!THEOREM] / [!OBSERVATION] / [!REMARK] / [!PROOF] callouts */
@@ -1054,8 +1664,7 @@
       function applyTheme(setting) {
         var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
         var effective = setting === 'dark' ? 'dark' : (setting === 'light' ? 'light' : (prefersDark ? 'dark' : 'light'));
-        var root = document.documentElement;
-        root.classList.remove('light', 'dark');
+        var root = document.documentElement;        root.classList.remove('light', 'dark');
         root.classList.add(effective);
         root.setAttribute('data-theme', effective);
         root.setAttribute('data-theme-setting', setting);
