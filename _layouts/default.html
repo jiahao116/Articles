@@ -998,6 +998,315 @@
       color: var(--muted);
     }
 
+    article a.archive-hn-pill {
+      display: inline-block;
+      margin-left: 0.48rem;
+      padding: 0.14rem 0.42rem;
+      vertical-align: middle;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.64rem;
+      font-weight: 500;
+      line-height: 1.1;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 0.25rem;
+      transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    article a.archive-hn-pill:hover {
+      color: #ff6600;
+      border-color: rgba(255, 102, 0, 0.45);
+      background: rgba(255, 102, 0, 0.06);
+      text-decoration: none;
+    }
+
+    /* Classic Hacker News live embed card */
+    .hn-card {
+      --hn-bg: #f6f6ef;
+      --hn-border: #dfdfd4;
+      --hn-divider: #e6e6dc;
+      --hn-fg: #000000;
+      --hn-muted: #828282;
+      --hn-link: #333333;
+      --hn-guide: #dcdcd0;
+      --hn-code-bg: #eaeae0;
+      margin-top: 1.85rem;
+      background: var(--hn-bg);
+      border: 1px solid var(--hn-border);
+      border-radius: 3px;
+      overflow: hidden;
+      font-family: Verdana, Geneva, Tahoma, sans-serif;
+      font-size: 9pt;
+      line-height: 1.46;
+      color: var(--hn-fg);
+      scroll-margin-top: 4.5rem;
+    }
+
+    html.dark .hn-card {
+      --hn-bg: #1c1c19;
+      --hn-border: #30302a;
+      --hn-divider: #292924;
+      --hn-fg: #e5e5de;
+      --hn-muted: #98988e;
+      --hn-link: #c4c4ba;
+      --hn-guide: #32322b;
+      --hn-code-bg: #252520;
+    }
+
+    .hn-topbar {
+      background: #ff6600;
+      color: #000000;
+      padding: 4px 8px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 10px;
+      font-size: 10pt;
+      line-height: 1.25;
+    }
+
+    .hn-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .hn-logo {
+      width: 18px;
+      height: 18px;
+      border: 1px solid #ffffff;
+      background: #ff6600;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Verdana, Geneva, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1;
+      flex-shrink: 0;
+      user-select: none;
+    }
+
+    article .hn-card a.hn-brand-title {
+      color: #000000;
+      font-weight: 700;
+      font-size: 10pt;
+      text-decoration: none;
+    }
+
+    article .hn-card a.hn-brand-title:hover {
+      color: #000000;
+      text-decoration: none;
+    }
+
+    article .hn-card a.hn-ext-action {
+      color: #000000;
+      font-size: 8pt;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    article .hn-card a.hn-ext-action:hover {
+      color: #000000;
+      text-decoration: underline;
+    }
+
+    .hn-story-head {
+      padding: 9px 11px 8px;
+      border-bottom: 1px solid var(--hn-divider);
+    }
+
+    .hn-story-title-row {
+      display: flex;
+      align-items: baseline;
+      gap: 5px;
+      font-size: 10pt;
+      line-height: 1.35;
+    }
+
+    .hn-votearrow {
+      color: var(--hn-muted);
+      font-size: 8.5px;
+      line-height: 1;
+      flex-shrink: 0;
+      user-select: none;
+    }
+
+    article .hn-card a.hn-story-link {
+      color: var(--hn-fg);
+      text-decoration: none;
+      font-weight: 400;
+    }
+
+    article .hn-card a.hn-story-link:hover {
+      color: var(--hn-fg);
+      text-decoration: underline;
+    }
+
+    .hn-sitebit {
+      color: var(--hn-muted);
+      font-size: 8pt;
+    }
+
+    .hn-subtext {
+      padding-left: 13px;
+      margin-top: 2px;
+      font-size: 7.5pt;
+      color: var(--hn-muted);
+    }
+
+    article .hn-card .hn-subtext a {
+      color: var(--hn-muted);
+      text-decoration: none;
+    }
+
+    article .hn-card .hn-subtext a:hover {
+      color: var(--hn-muted);
+      text-decoration: underline;
+    }
+
+    .hn-comments-body {
+      padding: 4px 11px 12px;
+    }
+
+    .hn-status-msg {
+      padding: 10px 2px 4px;
+      font-size: 8.5pt;
+      color: var(--hn-muted);
+    }
+
+    .hn-cmt {
+      margin-top: 10px;
+    }
+
+    .hn-comhead {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 4px;
+      font-size: 8pt;
+      line-height: 1.3;
+      color: var(--hn-muted);
+    }
+
+    article .hn-card .hn-comhead a {
+      color: var(--hn-muted);
+      text-decoration: none;
+    }
+
+    article .hn-card .hn-comhead a:hover {
+      color: var(--hn-muted);
+      text-decoration: underline;
+    }
+
+    article .hn-card .hn-comhead a.hn-op {
+      color: #3c963c;
+      font-weight: 700;
+    }
+
+    html.dark article .hn-card .hn-comhead a.hn-op {
+      color: #6cc46c;
+    }
+
+    .hn-toggle {
+      background: none;
+      border: 0;
+      padding: 0 1px;
+      margin: 0;
+      font-family: Verdana, Geneva, sans-serif;
+      font-size: 8pt;
+      color: var(--hn-muted);
+      cursor: pointer;
+    }
+
+    .hn-toggle:hover {
+      text-decoration: underline;
+    }
+
+    .hn-commtext {
+      padding-left: 13px;
+      margin-top: 3px;
+      font-size: 9pt;
+      line-height: 1.48;
+      color: var(--hn-fg);
+      overflow-wrap: anywhere;
+    }
+
+    article .hn-card .hn-commtext p {
+      margin: 0.52em 0 0;
+      text-wrap: wrap;
+    }
+
+    article .hn-card .hn-commtext p:first-child {
+      margin-top: 0;
+    }
+
+    article .hn-card .hn-commtext p.hn-quote {
+      color: var(--hn-muted);
+      border-left: 2px solid var(--hn-guide);
+      padding-left: 8px;
+    }
+
+    article .hn-card .hn-commtext a {
+      color: var(--hn-link);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      text-decoration-color: var(--hn-muted);
+    }
+
+    article .hn-card .hn-commtext a:hover {
+      color: #ff6600;
+      text-decoration-color: #ff6600;
+    }
+
+    article .hn-card .hn-commtext code {
+      font-family: 'JetBrains Mono', Consolas, monospace;
+      font-size: 8.5pt;
+      background: var(--hn-code-bg);
+      padding: 1px 4px;
+      border-radius: 2px;
+    }
+
+    article .hn-card .hn-commtext pre {
+      margin: 0.5em 0;
+      padding: 6px 8px;
+      background: var(--hn-code-bg);
+      border: 0;
+      border-radius: 2px;
+      font-size: 8.5pt;
+      line-height: 1.42;
+      overflow-x: auto;
+    }
+
+    article .hn-card .hn-commtext pre code {
+      background: none;
+      padding: 0;
+    }
+
+    .hn-children {
+      margin-left: 20px;
+      padding-left: 9px;
+      border-left: 1px solid var(--hn-guide);
+    }
+
+    @media (max-width: 560px) {
+      .hn-children {
+        margin-left: 10px;
+        padding-left: 7px;
+      }
+    }
+
+    .hn-cmt.is-collapsed > .hn-commtext,
+    .hn-cmt.is-collapsed > .hn-children {
+      display: none;
+    }
+
     /* MathJax display spacing */
     mjx-container[display="true"] {
       margin: 1.6rem 0 !important;
@@ -1131,6 +1440,33 @@
             </h2>
             <div id="discussion-list"></div>
           </div>
+
+          {% if page.hn_id %}
+          <div id="hn-discussion" class="hn-card" data-hn-id="{{ page.hn_id }}">
+            <div class="hn-topbar">
+              <div class="hn-brand">
+                <span class="hn-logo" aria-hidden="true">Y</span>
+                <a class="hn-brand-title" href="https://news.ycombinator.com/item?id={{ page.hn_id }}" target="_blank" rel="noopener noreferrer">Hacker News</a>
+              </div>
+              <a class="hn-ext-action" href="https://news.ycombinator.com/item?id={{ page.hn_id }}" target="_blank" rel="noopener noreferrer">reply / upvote on HN ↗</a>
+            </div>
+            <div class="hn-story-head">
+              <div class="hn-story-title-row">
+                <span class="hn-votearrow" aria-hidden="true">▲</span>
+                <span>
+                  <a id="hn-story-link" class="hn-story-link" href="https://news.ycombinator.com/item?id={{ page.hn_id }}" target="_blank" rel="noopener noreferrer">{{ page.title }}</a>
+                  <span class="hn-sitebit">(jiahao116.github.io)</span>
+                </span>
+              </div>
+              <div id="hn-subtext" class="hn-subtext">
+                Loading thread from <a href="https://news.ycombinator.com/item?id={{ page.hn_id }}" target="_blank" rel="noopener noreferrer">news.ycombinator.com</a>…
+              </div>
+            </div>
+            <div id="hn-comments-body" class="hn-comments-body">
+              <div class="hn-status-msg">Fetching live comments from Hacker News…</div>
+            </div>
+          </div>
+          {% endif %}
         </section>
       {% endunless %}
     </article>
@@ -1466,6 +1802,199 @@
           }
         }, 200);
         setTimeout(function () { clearInterval(waitMjxForCmt); }, 8000);
+      }
+
+      /* 0c. Live Hacker News classic embed */
+      var hnCard = document.getElementById('hn-discussion');
+      if (hnCard) {
+        var hnId = (hnCard.getAttribute('data-hn-id') || '').trim();
+        var hnSubtext = document.getElementById('hn-subtext');
+        var hnBody = document.getElementById('hn-comments-body');
+        var hnStoryLink = document.getElementById('hn-story-link');
+        var hnThreadUrl = 'https://news.ycombinator.com/item?id=' + encodeURIComponent(hnId);
+        var HN_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'June', 'July', 'Aug', 'Sept', 'Oct', 'Nov', 'Dec'];
+
+        function fmtHnAge(unixSec) {
+          if (!unixSec) return '';
+          var diff = Math.max(0, Math.floor(Date.now() / 1000) - Number(unixSec));
+          if (diff < 3600) {
+            var mins = Math.max(1, Math.floor(diff / 60));
+            return mins + (mins === 1 ? ' minute ago' : ' minutes ago');
+          }
+          if (diff < 86400) {
+            var hrs = Math.floor(diff / 3600);
+            return hrs + (hrs === 1 ? ' hour ago' : ' hours ago');
+          }
+          if (diff < 86400 * 30) {
+            var days = Math.floor(diff / 86400);
+            return days + (days === 1 ? ' day ago' : ' days ago');
+          }
+          var dt = new Date(Number(unixSec) * 1000);
+          if (isNaN(dt.getTime())) return '';
+          return 'on ' + HN_MONTHS[dt.getUTCMonth()] + ' ' + dt.getUTCDate() + ', ' + dt.getUTCFullYear();
+        }
+
+        function sanitizeHnNode(node) {
+          if (!node) return '';
+          if (node.nodeType === 3) {
+            return escHtml(node.nodeValue || '');
+          }
+          if (node.nodeType !== 1) return '';
+          var tag = node.tagName.toUpperCase();
+          var inner = Array.prototype.map.call(node.childNodes, sanitizeHnNode).join('');
+          if (tag === 'P') {
+            if (!inner.trim()) return '';
+            var rawTrim = (node.textContent || '').trim();
+            return (rawTrim.charAt(0) === '>' ? '<p class="hn-quote">' : '<p>') + inner + '</p>';
+          }
+          if (tag === 'I' || tag === 'EM') return '<i>' + inner + '</i>';
+          if (tag === 'B' || tag === 'STRONG') return '<b>' + inner + '</b>';
+          if (tag === 'CODE') return '<code>' + inner + '</code>';
+          if (tag === 'PRE') return '<pre>' + inner + '</pre>';
+          if (tag === 'BR') return '<br />';
+          if (tag === 'A') {
+            var href = (node.getAttribute('href') || '').trim();
+            if (/^\/?item\?id=\d+/i.test(href)) {
+              href = 'https://news.ycombinator.com/' + href.replace(/^\//, '');
+            }
+            if (/^https?:\/\//i.test(href)) {
+              return '<a href="' + escHtml(href) + '" target="_blank" rel="noopener noreferrer nofollow">' + inner + '</a>';
+            }
+            return inner;
+          }
+          return inner;
+        }
+
+        function sanitizeHnHtml(rawHtml) {
+          var src = String(rawHtml || '').trim();
+          if (!src) return '';
+          try {
+            var doc = new DOMParser().parseFromString('<div><p>' + src + '</div>', 'text/html');
+            var root = doc.body && doc.body.firstElementChild;
+            if (!root) return '<p>' + escHtml(src) + '</p>';
+            return Array.prototype.map.call(root.childNodes, sanitizeHnNode).join('');
+          } catch (e) {
+            return '<p>' + escHtml(src) + '</p>';
+          }
+        }
+
+        function pruneHnTree(node) {
+          if (!node) return null;
+          var kids = Array.isArray(node.children) ? node.children.map(pruneHnTree).filter(Boolean) : [];
+          var hasText = Boolean(node.text && !node.deleted && !node.dead);
+          if (!hasText && !kids.length) return null;
+          var subtreeCount = (hasText ? 1 : 0) + kids.reduce(function (acc, k) { return acc + k.subtreeCount; }, 0);
+          return {
+            id: node.id,
+            author: hasText ? (node.author || 'anonymous') : '[deleted]',
+            created_at_i: node.created_at_i || 0,
+            html: hasText ? sanitizeHnHtml(node.text) : '<p style="color:var(--hn-muted);">[deleted]</p>',
+            children: kids,
+            subtreeCount: Math.max(1, subtreeCount),
+            liveCount: subtreeCount
+          };
+        }
+
+        function renderHnComment(c, storyAuthor) {
+          var cmtUrl = 'https://news.ycombinator.com/item?id=' + encodeURIComponent(c.id);
+          var userUrl = 'https://news.ycombinator.com/user?id=' + encodeURIComponent(c.author);
+          var isOp = storyAuthor && c.author === storyAuthor;
+          var authorHtml = c.author === '[deleted]'
+            ? '<span>[deleted]</span>'
+            : '<a class="' + (isOp ? 'hn-op' : '') + '" href="' + escHtml(userUrl) + '" target="_blank" rel="noopener noreferrer">' + escHtml(c.author) + '</a>';
+          var ageText = fmtHnAge(c.created_at_i);
+          var kidsHtml = c.children.length
+            ? '<div class="hn-children">' + c.children.map(function (k) { return renderHnComment(k, storyAuthor); }).join('') + '</div>'
+            : '';
+
+          return '<div class="hn-cmt" data-hn-subtree="' + Number(c.subtreeCount) + '">' +
+            '<div class="hn-comhead">' +
+              '<span class="hn-votearrow" aria-hidden="true">▲</span>' +
+              authorHtml +
+              (ageText ? '<a href="' + escHtml(cmtUrl) + '" target="_blank" rel="noopener noreferrer">' + escHtml(ageText) + '</a>' : '') +
+              '<button type="button" class="hn-toggle" data-hn-toggle aria-expanded="true">[–]</button>' +
+            '</div>' +
+            '<div class="hn-commtext">' + c.html + '</div>' +
+            kidsHtml +
+          '</div>';
+        }
+
+        hnBody.addEventListener('click', function (ev) {
+          var btn = ev.target.closest('[data-hn-toggle]');
+          if (!btn) return;
+          var item = btn.closest('.hn-cmt');
+          if (!item) return;
+          var collapsed = item.classList.toggle('is-collapsed');
+          var count = Number(item.getAttribute('data-hn-subtree') || 1);
+          btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+          btn.textContent = collapsed ? '[' + count + ' more]' : '[–]';
+        });
+
+        function renderHnStory(story) {
+          if (story.title && hnStoryLink) {
+            hnStoryLink.textContent = story.title;
+          }
+          var roots = (Array.isArray(story.children) ? story.children : []).map(pruneHnTree).filter(Boolean);
+          var totalLive = roots.reduce(function (acc, r) { return acc + r.liveCount; }, 0);
+          var pts = typeof story.points === 'number' ? story.points : 0;
+          var byHtml = story.author
+            ? ' by <a href="https://news.ycombinator.com/user?id=' + encodeURIComponent(story.author) + '" target="_blank" rel="noopener noreferrer">' + escHtml(story.author) + '</a>'
+            : '';
+          var ageStr = fmtHnAge(story.created_at_i);
+          hnSubtext.innerHTML =
+            escHtml(pts + (pts === 1 ? ' point' : ' points')) +
+            byHtml +
+            (ageStr ? ' <a href="' + escHtml(hnThreadUrl) + '" target="_blank" rel="noopener noreferrer">' + escHtml(ageStr) + '</a>' : '') +
+            ' | <a href="' + escHtml(hnThreadUrl) + '" target="_blank" rel="noopener noreferrer">' + escHtml(totalLive + (totalLive === 1 ? ' comment' : ' comments')) + '</a>' +
+            ' | <a href="' + escHtml(hnThreadUrl) + '" target="_blank" rel="noopener noreferrer">add comment on HN ↗</a>';
+
+          if (!roots.length) {
+            hnBody.innerHTML = '<div class="hn-status-msg">No comments yet — <a href="' + escHtml(hnThreadUrl) + '" target="_blank" rel="noopener noreferrer">start the discussion on Hacker News ↗</a></div>';
+            return;
+          }
+          hnBody.innerHTML = roots.map(function (r) { return renderHnComment(r, story.author); }).join('');
+        }
+
+        function fetchFirebaseNode(itemId) {
+          return fetch('https://hacker-news.firebaseio.com/v0/item/' + encodeURIComponent(itemId) + '.json')
+            .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+            .then(function (item) {
+              if (!item) return null;
+              var kidsIds = Array.isArray(item.kids) ? item.kids : [];
+              return Promise.all(kidsIds.map(fetchFirebaseNode)).then(function (kids) {
+                return {
+                  id: item.id,
+                  title: item.title || '',
+                  points: typeof item.score === 'number' ? item.score : 0,
+                  author: item.by || '',
+                  created_at_i: item.time || 0,
+                  text: item.text || '',
+                  deleted: Boolean(item.deleted),
+                  dead: Boolean(item.dead),
+                  children: kids.filter(Boolean)
+                };
+              });
+            });
+        }
+
+        if (hnId) {
+          fetch('https://hn.algolia.com/api/v1/items/' + encodeURIComponent(hnId), { mode: 'cors' })
+            .then(function (r) {
+              if (!r.ok) throw new Error('Algolia HTTP ' + r.status);
+              return r.json();
+            })
+            .catch(function () {
+              return fetchFirebaseNode(hnId);
+            })
+            .then(function (story) {
+              if (!story) throw new Error('Empty response');
+              renderHnStory(story);
+            })
+            .catch(function () {
+              hnSubtext.innerHTML = '<a href="' + escHtml(hnThreadUrl) + '" target="_blank" rel="noopener noreferrer">Open discussion on news.ycombinator.com ↗</a>';
+              hnBody.innerHTML = '<div class="hn-status-msg">Could not load live comments in this browser — <a href="' + escHtml(hnThreadUrl) + '" target="_blank" rel="noopener noreferrer">read the full thread on Hacker News ↗</a>.</div>';
+            });
+        }
       }
 
       /* 1. Upgrade [!THEOREM] / [!OBSERVATION] / [!REMARK] / [!PROOF] callouts */

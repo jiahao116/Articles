@@ -20,6 +20,7 @@ is_index: true
     <div class="archive-row">
       <h2 class="archive-title">
         <a href="./andre-weil-and-the-hodge-conjecture.html">André Weil and the Hodge Conjecture</a>
+        <a class="archive-hn-pill" href="./andre-weil-and-the-hodge-conjecture.html#hn-discussion" title="Read live Hacker News discussion">HN</a>
       </h2>
       <time class="archive-date">2026.09.10</time>
     </div>

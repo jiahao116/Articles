@@ -2,6 +2,7 @@
 title: "André Weil and the Hodge Conjecture"
 author_line: "Jiahao Cao · Munich"
 date_display: "2026.09.10"
+hn_id: 49671157
 ---
 
 It is said that OpenAI may very possibly have constructed a counterexample to the Hodge conjecture. André Weil was one of the earliest mathematicians to doubt the Hodge conjecture and to attempt to construct counterexamples, and perhaps also one of those who came closest to doing so successfully.
